@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The $1 Wedding Experiment 💍</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px 20px 40px;
+        }
+
+        .emoji-ring {
+            font-size: 60px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f9ca24, #f0932b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #a0aec0;
+            margin-bottom: 0;
+        }
+
+        /* TRACKER */
+        .tracker {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .tracker-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f9ca24;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            height: 16px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f9ca24, #f0932b);
+            border-radius: 50px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        /* STORY */
+        .story {
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid #f9ca24;
+            border-radius: 0 16px 16px 0;
+            padding: 24px;
+            margin: 24px 0;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+
+        .story h2 {
+            font-size: 1.3rem;
+            color: #f9ca24;
+            margin-bottom: 14px;
+        }
+
+        /* DONATE BUTTONS */
+        .donate-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .donate-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .donate-section p {
+            color: #a0aec0;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px 24px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-kofi {
+            background: linear-gradient(135deg, #FF5E5B, #ff8c42);
+            color: #fff;
+        }
+
+        .btn-paypal {
+            background: linear-gradient(135deg, #003087, #009cde);
+            color: #fff;
+        }
+
+        .crypto-box {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(249,202,36,0.3);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .crypto-box .crypto-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #f9ca24;
+        }
+
+        .crypto-address {
+            font-family: monospace;
+            font-size: 0.78rem;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 14px;
+            border-radius: 8px;
+            word-break: break-all;
+            color: #e2e8f0;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: border 0.2s;
+            width: 100%;
+            text-align: left;
+        }
+
+        .crypto-address:hover {
+            border-color: #f9ca24;
+        }
+
+        .copy-hint {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: 6px;
+        }
+
+        /* WALL */
+        .wall {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 28px;
+            margin: 24px 0;
+        }
+
+        .wall h2 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .wall p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .wall-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .wall-item {
+            background: rgba(249,202,36,0.15);
+            border: 1px solid rgba(249,202,36,0.3);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            color: #f9ca24;
+        }
+
+        .wall-empty {
+            color: #4a5568;
+            font-style: italic;
+            text-align: center;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #4a5568;
+            font-size: 0.82rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover { color: #f9ca24; }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .stat-value { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <span class="emoji-ring">💍</span>
+        <h1>The $1 Wedding Experiment</h1>
+        <p class="subtitle">Can 20,000 strangers make one couple's dream come true?</p>
+    </div>
+
+    <!-- LIVE TRACKER -->
+    <div class="tracker">
+        <div class="tracker-stats">
+            <div class="stat">
+                <span class="stat-value" id="raised">$0</span>
+                <span class="stat-label">Raised</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="donors">0</span>
+                <span class="stat-label">Strangers joined</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">$20,000</span>
+                <span class="stat-label">Goal</span>
+            </div>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText">0 of 20,000 strangers • 0% complete</p>
+    </div>
+
+    <!-- STORY -->
+    <div class="story">
+        <h2>👋 Hi, I'm David.</h2>
+        <p>I'm 33 years old, from Ukraine. I found the love of my life — and I want to give her the wedding of her dreams.</p>
+        <br>
+        <p>But weddings are expensive. So instead of taking a huge bank loan, I decided to run a social experiment:</p>
+        <br>
+        <p><strong style="color:#f9ca24;">What if I asked 20,000 strangers for just $1 each?</strong></p>
+        <br>
+        <p>For you, $1 is less than a sip of coffee. But if 20,000 people do it — it changes our lives completely. My fiancée doesn't know about this experiment yet. I want to surprise her when the magic happens. 💛</p>
+        <br>
+        <p>Will the internet show its kindness? Let's find out together.</p>
+    </div>
+
+    <!-- DONATE -->
+    <div class="donate-section">
+        <h2>💛 Donate $1 Now</h2>
+        <p>Choose your preferred method — takes less than 30 seconds</p>
+
+        <a href="https://ko-fi.com/wedding1dollar" target="_blank" class="btn btn-kofi">
+            ☕ Donate $1 via Ko-Fi &nbsp;·&nbsp; Card / Apple Pay / Google Pay
+        </a>
+
+        <a href="https://www.paypal.com/donate/?hosted_button_id=DRE7L6Y222FML" target="_blank" class="btn btn-paypal">
+            💙 Donate $1 via PayPal
+        </a>
+
+        <div class="crypto-box">
+            <div class="crypto-title">🪙 Crypto — USDT (TRC-20)</div>
+            <button class="crypto-address" onclick="copyAddress(this)" title="Click to copy">
+                TCnYU2P3NTAv4TEbY1C78Gtiti3xAgQANw
+            </button>
+            <p class="copy-hint">👆 Click to copy address</p>
+        </div>
+    </div>
+
+    <!-- WALL OF STRANGERS -->
+    <div class="wall">
+        <h2>🏆 Wall of Strangers</h2>
+        <p>Everyone who donates gets their name here — and on a board at our actual wedding!</p>
+        <div class="wall-list" id="wallList">
+            <span class="wall-empty">Be the first stranger! Your name will appear here 👇</span>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>Made with 💛 by David from Ukraine</p>
+        <div class="social-links">
+            <a href="https://www.tiktok.com/@1dollarwedding" target="_blank">TikTok</a>
+            <a href="https://www.instagram.com/1dollarwedding" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com/@1dollarwedding" target="_blank">YouTube</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // =============================================
+    // EDIT THESE VALUES EVERY DAY TO UPDATE PROGRESS
+    // =============================================
+    const RAISED = 0;       // змінюй суму щодня
+    const DONORS = 0;       // змінюй кількість донорів щодня
+    const GOAL = 20000;
+
+    // WALL OF STRANGERS — додавай імена донорів сюди
+    const donors = [
+        // "John from USA",
+        // "Maria from Germany",
+    ];
+    // =============================================
+
+    // Update stats
+    document.getElementById('raised').textContent = '$' + RAISED.toLocaleString();
+    document.getElementById('donors').textContent = DONORS.toLocaleString();
+
+    // Progress bar
+    const pct = Math.min((RAISED / GOAL) * 100, 100).toFixed(1);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent =
+        DONORS.toLocaleString() + ' of 20,000 strangers • ' + pct + '% complete';
+
+    // Wall of strangers
+    if (donors.length > 0) {
+        const list = document.getElementById('wallList');
+        list.innerHTML = '';
+        donors.forEach(name => {
+            const span = document.createElement('span');
+            span.className = 'wall-item';
+            span.textContent = '⭐ ' + name;
+            list.appendChild(span);
+        });
+    }
+
+    // Copy crypto address
+    function copyAddress(btn) {
+        navigator.clipboard.writeText(btn.textContent.trim()).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✅ Copied!';
+            setTimeout(() => btn.textContent = orig, 2000);
+        });
+    }
+</script>
+</body>
+</html>
